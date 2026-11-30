@@ -1,25 +1,43 @@
-# Aryan Gupta’s site
+# Aryan Gupta’s portfolio
 
-Personal portfolio and blog built with Next.js, React, and TypeScript. The blog is authored as Markdown and exported as a static site for GitHub Pages.
+A personal portfolio and technical blog built with Next.js, React, and TypeScript. Blog posts are Markdown files; projects and papers are maintained as small TypeScript data files. Next.js exports a static site to `out/` for GitHub Pages.
 
-## Local development
+## Run locally
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Create a draft post with `npm run new:post -- <slug> "Post title"`. See [content authoring notes](docs/CONTENT.md) for publishing posts, adding images, and maintaining the project and research lists.
+Create a draft post with:
 
-Run `npm run build` to create the static export in `out/`.
+```sh
+npm run new:post -- inference-notes "Notes on inference"
+```
+
+See [docs/CONTENT.md](docs/CONTENT.md) for publishing posts, adding post images, and adding projects or research papers.
+
+## Build and deploy
+
+```sh
+npm run lint
+npm run build
+```
+
+The build writes the static site to `out/`. Pushing to `main` runs [the GitHub Pages workflow](.github/workflows/deploy.yml).
+
+## Analytics
+
+Google Analytics 4 uses the existing measurement ID `G-4RVTZ5FQQF`. Tracking runs in production only and records the initial page view plus client-side route changes. Local development is not tracked.
 
 ## Project layout
 
-- `app/` — routes, layout, and global styles
-- `components/` — reusable homepage sections and project marks
-- `content/posts/` — Markdown articles and their source images
-- `data/` — project and paper entries shown on the homepage
-- `lib/` — content loading and Markdown rendering
-- `public/` — site identity and generated copies of post images
-- `scripts/` — post scaffolding and asset sync
-- `.github/workflows/deploy.yml` — GitHub Pages build and deployment
+- `app/` — site routes, root layout, and global styles
+- `components/` — reusable page sections, project marks, and analytics
+- `content/posts/` — Markdown posts and source images
+- `data/projects.ts` — portfolio projects
+- `data/papers.ts` — research paper entries
+- `lib/posts.ts` — Markdown/front matter loading and rendering
+- `public/` — favicon, chip mark, and synced post images
+- `scripts/` — post scaffolding and image syncing
+- `docs/CONTENT.md` — content authoring guide
