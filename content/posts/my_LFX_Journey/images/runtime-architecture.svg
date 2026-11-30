@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" role="img" aria-labelledby="title desc">
+  <title id="title">MLX and WasmEdge runtime integration</title>
+  <desc id="desc">A flow from an application through WasmEdge and the WASI-NN plugin to the mlx_llm.cpp bridge, MLX C++ operations, and Apple Metal on an M-series device. Model weights enter through the MLX loader.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171d1a"/><stop offset="1" stop-color="#101512"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5d9c4"/><stop offset="1" stop-color="#78aeb0"/></linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 8 4.5 0 9" fill="none" stroke="#93b9ad" stroke-width="1.4"/></marker>
+    <style>
+      text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#e2e8df}.eyebrow{font-size:12px;letter-spacing:2px;fill:#a3b9a5}.label{font-size:14px;fill:#aab5a9}.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:#9ca99c}.node{fill:#1a211d;stroke:#39473d;stroke-width:1.2}.node-accent{fill:#19221e;stroke:url(#accent);stroke-width:1.5}.flow{stroke:#819a8e;stroke-width:1.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1000" height="530" rx="18" fill="url(#bg)" stroke="#2b352d"/>
+  <text x="48" y="53" class="eyebrow">RUNTIME PATH · APPLE SILICON</text>
+  <text x="48" y="83" class="label">Connecting WasmEdge’s inference interface to native MLX operations</text>
+  <rect x="48" y="149" width="163" height="104" rx="10" class="node"/>
+  <text x="70" y="188" class="title">Application</text><text x="70" y="215" class="sub">LLM request</text>
+  <path d="M211 201h47" class="flow"/>
+  <rect x="266" y="149" width="182" height="104" rx="10" class="node"/>
+  <text x="289" y="187" class="title">WasmEdge</text><text x="289" y="215" class="sub">WASI-NN plugin API</text>
+  <path d="M448 201h48" class="flow"/>
+  <rect x="504" y="137" width="212" height="128" rx="10" class="node-accent"/>
+  <text x="528" y="179" class="title">mlx_llm.cpp</text><text x="528" y="205" class="sub">C++ integration layer</text><text x="528" y="229" class="sub">model + tensor interface</text>
+  <path d="M716 201h48" class="flow"/>
+  <rect x="772" y="149" width="180" height="104" rx="10" class="node"/>
+  <text x="796" y="187" class="title">MLX C++</text><text x="796" y="215" class="sub">native operations</text>
+  <path d="M862 253v68" class="flow"/>
+  <rect x="772" y="329" width="180" height="90" rx="10" class="node"/>
+  <text x="796" y="365" class="title">Metal</text><text x="796" y="391" class="sub">M-series GPU</text>
+  <rect x="504" y="329" width="212" height="90" rx="10" class="node"/>
+  <text x="528" y="365" class="title">Model weights</text><text x="528" y="391" class="sub">GGUF · SafeTensors</text>
+  <path d="M610 329v-55" class="flow"/>
+  <text x="48" y="474" class="sub">The plugin exposes MLX-backed inference through WasmEdge’s WASI-NN interface.</text>
+  <text x="48" y="498" class="sub">This describes the integration path; full LLM token-throughput benchmarking was still future work.</text>
+</svg>

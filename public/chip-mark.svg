@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Aryan Gupta chip mark</title>
+  <defs>
+    <linearGradient id="edge" x1="35" y1="30" x2="207" y2="211" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d5e6de"/><stop offset=".42" stop-color="#91c3c0"/><stop offset="1" stop-color="#6c91a9"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="76" y1="66" x2="166" y2="174" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bce0d2"/><stop offset="1" stop-color="#80aebc"/>
+    </linearGradient>
+    <radialGradient id="die" cx="0" cy="0" r="1" gradientTransform="matrix(0 62 -62 0 120 120)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#253a39"/><stop offset="1" stop-color="#131b1c"/>
+    </radialGradient>
+    <filter id="aura" x="18" y="18" width="204" height="204" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <circle cx="120" cy="120" r="82" fill="#83bbb2" opacity=".07" filter="url(#aura)"/>
+  <g stroke="url(#edge)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fine traces and contact pads -->
+    <path d="M86 42V24m34 18V13m34 29V24M86 198v18m34-18v29m34-29v18M42 86H24m18 34H13m29 34H24m174-68h18m-18 34h29m-29 34h18" stroke-width="1.6"/>
+    <path d="M69 43V32m102 11V32M69 197v11m102-11v11M43 69H32m11 102H32m165-102h11m-11 102h11" stroke-opacity=".42"/>
+    <!-- Beveled package -->
+    <path d="m77 43-34 34v86l34 34h86l34-34V77l-34-34H77Z" fill="#141b1b" fill-opacity=".92" stroke-width="1.8"/>
+    <path d="m86 58-28 28v68l28 28h68l28-28V86l-28-28H86Z" stroke-opacity=".4"/>
+    <!-- Inner silicon die -->
+    <rect x="78" y="78" width="84" height="84" rx="14" fill="url(#die)" stroke="url(#inner)" stroke-opacity=".7" stroke-width="1.3"/>
+    <path d="m120 91 27 15v28l-27 15-27-15v-28l27-15Z" stroke="url(#inner)" stroke-opacity=".9" stroke-width="1.2"/>
+    <!-- Abstract A/G monogram as a signal path -->
+    <path d="m105 132 15-30 15 30m-22-12h14m-19 24h25m-6-12h8" stroke="url(#inner)" stroke-width="2"/>
+    <path d="M120 91V78m27 28 15-8m0 36 13 7m-55 28v13m-27-41-13 7m13-42-13-7" stroke-opacity=".72"/>
+    <circle cx="120" cy="120" r="59" stroke-opacity=".2" stroke-dasharray="1 6"/>
+  </g>
+  <g fill="#c6e5d8">
+    <circle cx="120" cy="13" r="2.2"/><circle cx="227" cy="120" r="2.2"/><circle cx="120" cy="227" r="2.2"/><circle cx="13" cy="120" r="2.2"/>
+    <circle cx="120" cy="120" r="2.2" opacity=".8"/>
+  </g>
+</svg>

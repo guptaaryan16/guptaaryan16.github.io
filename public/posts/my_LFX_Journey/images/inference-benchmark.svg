@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
+  <title id="title">Python and C++ MLX inference benchmark</title>
+  <desc id="desc">For the test neural network, Python inference took 0.372 milliseconds and the C++ API took 0.0815 milliseconds, a reported speed-up of 4.56 times.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171d1a"/><stop offset="1" stop-color="#101512"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#91bba7"/><stop offset="1" stop-color="#79aeb0"/></linearGradient>
+    <style>text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#e2e8df}.eyebrow{font-size:12px;letter-spacing:2px;fill:#a3b9a5}.name{font-size:16px;font-weight:600}.value{font-size:14px;fill:#c8d3c8}.note{font-size:12px;fill:#9ca99c}.grid{stroke:#344037;stroke-width:1}</style>
+  </defs>
+  <rect width="1000" height="440" rx="18" fill="url(#bg)" stroke="#2b352d"/>
+  <text x="48" y="54" class="eyebrow">MLX · C++ API VS PYTHON</text>
+  <text x="48" y="84" class="note">Single test neural network · lower inference time is better</text>
+  <text x="48" y="160" class="name">Python</text>
+  <rect x="190" y="132" width="620" height="42" rx="6" fill="#242c26"/>
+  <rect x="190" y="132" width="558" height="42" rx="6" fill="url(#bar)" opacity=".85"/>
+  <text x="831" y="159" class="value">0.372 ms</text>
+  <text x="48" y="244" class="name">C++ API</text>
+  <rect x="190" y="216" width="620" height="42" rx="6" fill="#242c26"/>
+  <rect x="190" y="216" width="122" height="42" rx="6" fill="url(#bar)"/>
+  <text x="331" y="243" class="value">0.0815 ms</text>
+  <path d="M190 285h620" class="grid"/>
+  <text x="48" y="338" class="note">REPORTED SPEED-UP</text>
+  <text x="48" y="391" font-size="40" font-weight="600" fill="#b8d0b4">4.56×</text>
+  <text x="248" y="376" class="note">This is the reported result for the small test network only.</text>
+  <text x="248" y="399" class="note">It does not measure end-to-end LLM token generation.</text>
+</svg>

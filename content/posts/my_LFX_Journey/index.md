@@ -33,15 +33,15 @@ One of the challenges I faced was implementing the custom module in a way that w
 
 After that the task was to complete the mlx_llm.cpp  library, use it as a separate dependency for WasmEdge project. Then I added files `mlx.h` and `mlx.cpp` for using the model in the Wasi-NN plugin that can now be accessed by the usage of the framework.
 
-![Figure 1 : An example NN that could be built using mlx components and my new mlx_llm.cpp library (used for testing the new Wasi-NN MLX plugin)](./images/Untitled.webp)
+![Architecture diagram showing an application calling WasmEdge’s WASI-NN interface, the mlx_llm.cpp integration layer, MLX C++ operations, and Metal on Apple Silicon. Model weights are loaded through the MLX integration.](./images/runtime-architecture.svg)
 
 ## Benchmarking:
 
-The sample example built using the mlx_llm.cpp library API was able to provide important differences between the speeds of python and CPP API on MLX and thus improving the ecosystem for the whole new projects that are going to come in the future. 
+For a small test neural network, the MLX C++ API completed inference faster than the Python API in my benchmark. The figure shows the measured times and the reported speed-up. This is a single small-network result, not an end-to-end LLM or token-generation benchmark.
 
-![Figure 2 : Benchmarks for example](./images/benchmarks.png)
+![Benchmark comparison for the test neural network: Python inference took 0.372 milliseconds and the C++ API took 0.0815 milliseconds, a reported 4.56 times speed-up.](./images/inference-benchmark.svg)
 
-The speed up even if it is for a small neural network is worth saying and could lead us to better performant edge nn than llama.cpp in future. Sadly I am not able to complete the complete implementation of an LLM model like phi3 (under progress) with the new library and thus we need more time for comparing token speeds of both the ecosystems i.e. mlx_llm.cpp and llama.cpp .
+The speed-up is encouraging, but the test is too small to draw conclusions about LLM serving. I had not completed a model implementation such as Phi-3, so a fair comparison of token generation between mlx_llm.cpp and llama.cpp remained future work.
 
 ## My contributions:
 

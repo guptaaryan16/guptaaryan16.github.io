@@ -3,4 +3,7 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 .DS_Store
-public/
+node_modules
+.next/
+out/
+*.tsbuildinfo
