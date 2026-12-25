@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArcReactorCore } from "../components/ArcReactorCore";
 import { AboutNote, PapersSection, ProjectsSection, WritingSection } from "../components/HomeSections";
 import { getPosts } from "../lib/posts";
 import { SITE } from "../lib/site";
@@ -10,14 +11,17 @@ export default function Home() {
     <main className="wrap">
       <section className="intro">
         <div className="intro-copy">
-          <p className="kicker">ELECTRICAL ENGINEERING · MACHINE LEARNING</p>
+          <p className="kicker">
+            <span className="reactor-dot" aria-hidden="true" />
+            ELECTRICAL ENGINEERING · ML SYSTEMS LAB
+          </p>
           <h1>
-            Hi, I’m Aryan. I’m curious about how machine learning and low-level systems work.
+            Hi, I’m Aryan. I build software close to the metal where ML actually runs.
           </h1>
           <p className="intro-text">
-            I am an Electrical Engineering major from IIT Roorkee currently working in Software at
-            Meesho. I like understanding what happens beneath the surface of machine learning —
-            especially inference, hardware, and the tools people use to build with them.
+            Electrical Engineering major from IIT Roorkee currently working in Software at Meesho.
+            I explore efficient inference, GPU kernels, Apple MLX, and custom languages — taking
+            ideas from circuits and math down to fast code.
           </p>
           <div className="intro-links">
             <Link href="/posts/">
@@ -34,12 +38,28 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="identity-art" aria-hidden="true">
-          <div className="identity-glow" />
-          <img className="identity-mark" src="/chip-mark.svg" alt="" width={280} height={280} />
-          <span className="identity-caption">ARYAN GUPTA · IIT ROORKEE</span>
-        </div>
+        <ArcReactorCore />
       </section>
+
+      <div className="telemetry-strip" aria-label="Workshop status">
+        <div>
+          <span className="t-label">STATUS</span>
+          <strong className="t-val t-ok">ONLINE</strong>
+        </div>
+        <div>
+          <span className="t-label">LOCATION</span>
+          <strong className="t-val">IITR → MEESHO</strong>
+        </div>
+        <div>
+          <span className="t-label">FOCUS</span>
+          <strong className="t-val">INFERENCE · CUDA · MLX</strong>
+        </div>
+        <div>
+          <span className="t-label">SHORTCUTS</span>
+          <strong className="t-val">⌘K PALETTE · ` SHELL</strong>
+        </div>
+      </div>
+
       <ProjectsSection />
       <PapersSection />
       <WritingSection posts={recentPosts} />

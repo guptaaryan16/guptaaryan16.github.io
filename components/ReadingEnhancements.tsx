@@ -4,8 +4,13 @@ import { useEffect, useState } from "react";
 
 export function ReadingEnhancements() {
   const [progress, setProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
+    const headings = Array.from(
+      document.querySelectorAll<HTMLHeadingElement>(".article-content h2[id]"),
+    );
+
     const onScroll = () => {
       const article = document.querySelector<HTMLElement>(".article-content");
       if (!article) {
@@ -16,6 +21,25 @@ export function ReadingEnhancements() {
       const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.65);
       const passed = Math.min(total, Math.max(0, -rect.top + 120));
       setProgress(Math.round((passed / total) * 100));
+
+      let currentId = "";
+      let currentTitle = "";
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 160) {
+          currentId = heading.id;
+          currentTitle = heading.textContent?.replace(/#$/, "").trim() ?? "";
+        }
+      }
+      setActiveSection(currentTitle);
+
+      document.querySelectorAll<HTMLAnchorElement>(".toc a").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (href === `#${currentId}`) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
     };
 
     onScroll();
@@ -66,8 +90,20 @@ export function ReadingEnhancements() {
   }, []);
 
   return (
-    <div className="reading-progress" aria-hidden="true">
-      <div className="reading-progress-bar" style={{ transform: `scaleX(${progress / 100})` }} />
-    </div>
+    <>
+      <div className="reading-progress" aria-hidden="true">
+        <div
+          className="reading-progress-bar"
+          style={{ transform: `scaleX(${progress / 100})` }}
+        />
+      </div>
+      {progress > 0 && (
+        <div className="reading-telemetry" aria-hidden="true">
+          <span className="reactor-dot" />
+          <span className="telemetry-pct">{String(progress).padStart(2, "0")}%</span>
+          {activeSection && <span className="telemetry-sec">{activeSection}</span>}
+        </div>
+      )}
+    </>
   );
 }

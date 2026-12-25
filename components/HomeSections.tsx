@@ -1,34 +1,10 @@
 import Link from "next/link";
-import { projects } from "../data/projects";
 import { papers } from "../data/papers";
 import type { Post } from "../lib/posts";
-import { ProjectMark } from "./ProjectMark";
+import { ProjectsLab } from "./ProjectsLab";
 
 export function ProjectsSection() {
-  return (
-    <section className="section" id="projects">
-      <div className="section-title">
-        <span>01</span>
-        <h2>A few things I’ve worked on</h2>
-        <i />
-      </div>
-      <div className="project-list">
-        {projects.map((project) => (
-          <Link className="project-row" href={project.href} key={project.name}>
-            <div className="project-mark">
-              <ProjectMark kind={project.kind} />
-            </div>
-            <div className="project-copy">
-              <h3>{project.name}</h3>
-              <p>{project.description}</p>
-            </div>
-            <span className="project-type">{project.label}</span>
-            <span className="project-arrow">↗</span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
+  return <ProjectsLab />;
 }
 
 export function PapersSection() {
@@ -65,7 +41,7 @@ export function WritingSection({ posts }: { posts: Post[] }) {
     <section className="section writing" id="writing">
       <div className="section-title">
         <span>03</span>
-        <h2>Writing</h2>
+        <h2>Field Notes</h2>
         <i />
       </div>
       <div className="writing-list">
@@ -96,9 +72,10 @@ export function AboutNote() {
       <span className="kicker">A LITTLE MORE</span>
       <div>
         <p>
-          I’ve worked with the PyTorch-Ignite community at Quansight Labs and contributed to open
-          source ML projects. Outside work, I’m digging into C++, CUDA, Triton, and what makes
-          inference fast on the hardware we already have.
+          I’ve worked with the PyTorch-Ignite community at Quansight Labs, built an MLX plugin for
+          WasmEdge during LFX, and contributed across open source ML repos. Outside work, I dig
+          into C++, CUDA, Triton, language design, and what makes inference fast on hardware we
+          already own.
         </p>
         <Link className="about-note-link" href="/about/">
           About me ↗

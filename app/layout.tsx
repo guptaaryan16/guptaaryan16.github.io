@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { GoogleAnalytics } from "../components/GoogleAnalytics";
-import { SiteFooter } from "../components/SiteFooter";
-import { SiteHeader } from "../components/SiteHeader";
+import { StarkShell } from "../components/StarkShell";
+import { getPosts } from "../lib/posts";
 import { SITE } from "../lib/site";
 import "./globals.css";
 
@@ -80,6 +80,13 @@ const themeInitScript = `
 `;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const commandPosts = getPosts().map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    summary: post.summary,
+    year: String(new Date(post.date).getFullYear()),
+  }));
+
   return (
     <html
       lang="en"
@@ -94,9 +101,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <SiteHeader />
-        <div id="main-content">{children}</div>
-        <SiteFooter />
+        <StarkShell posts={commandPosts}>{children}</StarkShell>
         <GoogleAnalytics />
       </body>
     </html>
