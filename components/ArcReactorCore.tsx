@@ -33,8 +33,8 @@ const CORE_LABELS: Record<CoreMark, string> = {
 };
 
 const ACCENTS: Array<{ id: AccentBlue; name: string; swatch: string }> = [
+  { id: "cobalt", name: "Stark Azure", swatch: "#58a6ff" },
   { id: "ice", name: "Arc Ice", swatch: "#67d8ef" },
-  { id: "cobalt", name: "Cobalt", swatch: "#3b9eff" },
   { id: "sapphire", name: "Sapphire", swatch: "#5c92e6" },
   { id: "cerulean", name: "Cerulean", swatch: "#1fb6c9" },
   { id: "glacier", name: "Glacier", swatch: "#9ac5ea" },
@@ -43,7 +43,7 @@ const ACCENTS: Array<{ id: AccentBlue; name: string; swatch: string }> = [
 export function ArcReactorCore() {
   const router = useRouter();
   const [core, setCore] = useState<CoreMark>("mk6");
-  const [accent, setAccent] = useState<AccentBlue>("ice");
+  const [accent, setAccent] = useState<AccentBlue>("cobalt");
   const [activeCoil, setActiveCoil] = useState<CoilSkill | null>(null);
   const [surging, setSurging] = useState(false);
   const [pulseKey, setPulseKey] = useState(0);

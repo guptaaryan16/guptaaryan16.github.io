@@ -71,10 +71,10 @@ const themeInitScript = `
     var saved = window.localStorage.getItem("theme");
     document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
     var accent = window.localStorage.getItem("ag-accent");
-    document.documentElement.dataset.accent = (accent === "ice" || accent === "cobalt" || accent === "sapphire" || accent === "cerulean" || accent === "glacier") ? accent : "ice";
+    document.documentElement.dataset.accent = (accent === "ice" || accent === "cobalt" || accent === "sapphire" || accent === "cerulean" || accent === "glacier") ? accent : "cobalt";
   } catch (e) {
     document.documentElement.dataset.theme = "dark";
-    document.documentElement.dataset.accent = "ice";
+    document.documentElement.dataset.accent = "cobalt";
   }
 `;
 
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-theme="dark"
-      data-accent="ice"
+      data-accent="cobalt"
       suppressHydrationWarning
       className={`${sourceSerif.variable} ${sourceSans.variable} ${ibmPlexMono.variable}`}
     >

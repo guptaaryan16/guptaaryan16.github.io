@@ -1,6 +1,6 @@
 export type ProjectCategory = "INFERENCE" | "LANGUAGES" | "TOOLING";
 
-export type ProjectKind = "mlx" | "go" | "lang" | "catalyst" | "c" | "ignite" | "wasm";
+export type ProjectKind = "mlx" | "go" | "lang" | "c" | "ignite" | "wasm";
 
 export type Project = {
   id: string;
@@ -45,20 +45,6 @@ export const projects: Project[] = [
     label: "LANGUAGE DESIGN",
     href: "https://github.com/guptaaryan16/mantra",
     repoHref: "https://github.com/guptaaryan16/mantra",
-  },
-  {
-    id: "mlx-catalyst",
-    kind: "catalyst",
-    name: "mlx-catalyst",
-    year: "2025",
-    category: "INFERENCE",
-    status: "R&D",
-    description:
-      "Lightweight training utilities for MLX on M-series Macs — data loaders, trainers, Optax-style losses, and metrics.",
-    stack: ["Python", "MLX", "Metal"],
-    label: "ON-DEVICE ML",
-    href: "https://github.com/guptaaryan16/mlx-catalyst",
-    repoHref: "https://github.com/guptaaryan16/mlx-catalyst",
   },
   {
     id: "micrograd-c",

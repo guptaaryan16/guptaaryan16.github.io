@@ -111,8 +111,8 @@ export function CommandPalette({
       {
         id: "act-blue-cobalt",
         group: "ACTIONS",
-        title: "Blue Spectrum: Cobalt",
-        subtitle: "Switch heading & core accent to electric cobalt (#3b9eff)",
+        title: "Blue Spectrum: Stark Azure",
+        subtitle: "Switch heading & core accent to Stark Azure (#58a6ff)",
         action: () => {
           document.documentElement.dataset.accent = "cobalt";
           try { window.localStorage.setItem("ag-accent", "cobalt"); } catch {}

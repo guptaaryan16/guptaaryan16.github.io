@@ -25,15 +25,6 @@ export function ProjectMark({ kind }: { kind: ProjectKind }) {
       </svg>
     );
   }
-  if (kind === "catalyst") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 8 38 16v16L24 40 10 32V16L24 8Z" />
-        <circle cx="24" cy="24" r="5" />
-        <path d="M24 8v11M38 32l-10-6M10 32l10-6" />
-      </svg>
-    );
-  }
   if (kind === "c") {
     return (
       <svg viewBox="0 0 48 48" aria-hidden="true">
