@@ -1,7 +1,7 @@
 ---
 title: "Hello_world"
 date: 2022-04-12T11:36:56+05:30
-draft: false
+draft: true
 summary: "This is a hello world post."
 description: "This is a hello world post."
 toc: true

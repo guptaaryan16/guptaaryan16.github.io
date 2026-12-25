@@ -15,15 +15,15 @@ hideBackToTop: false
 
 ## Introduction
 
-In the ever-evolving world of machine learning and artificial intelligence, new technologies is coming everyday especially in ML and AI space. This is where the [WasmEdge](http://wasmedge.org/) projects especially [LLAMAEdge](https://llamaedge.com) comes into play. WasmEdge NN plugins provides support to run LLM models like LLAMA and others on edge devices like Apple M series MacBooks. This lead to my project, where I had to build a plugin to integrate the mlx.cpp library into the WasiNN plugin ecosystem.
+In the ever-evolving world of machine learning and artificial intelligence, new technologies is coming everyday especially in ML and AI space. This is where the [WasmEdge](https://wasmedge.org/) projects especially [LLAMAEdge](https://llamaedge.com) comes into play. WasmEdge NN plugins provides support to run LLM models like LLAMA and others on edge devices like Apple M series MacBooks. This lead to my project, where I had to build a plugin to integrate the mlx.cpp library into the WasiNN plugin ecosystem.
 
-[mlx.cpp](http://github.com/ml-explore/mlx), a cutting-edge machine learning framework developed by Apple ML Research, is designed to provide a flexible and efficient platform for implementing and deploying machine learning models, and the ability to extend its functionality through custom modules is a game-changer.
+[mlx.cpp](https://github.com/ml-explore/mlx), a cutting-edge machine learning framework developed by Apple ML Research, is designed to provide a flexible and efficient platform for implementing and deploying machine learning models, and the ability to extend its functionality through custom modules is a game-changer.
 
 ## The Challenge
 
-The first task was to create a custom module `mlx_llm.cpp` that would allow [MLX](http://github.com/ml-explore/mlx) to load models like llama and phi3 on c++ api for MLX framework. This involved diving deep into the core architecture of MLX and understanding how its various components interact with each other. Also I had to refer the implementation of frontend APIs of PyTorch and others to understand the inner workings of C++ based modules in  loading weights from formats like GGUF and SafeTensors.
+The first task was to create a custom module `mlx_llm.cpp` that would allow [MLX](https://github.com/ml-explore/mlx) to load models like llama and phi3 on c++ api for MLX framework. This involved diving deep into the core architecture of MLX and understanding how its various components interact with each other. Also I had to refer the implementation of frontend APIs of PyTorch and others to understand the inner workings of C++ based modules in  loading weights from formats like GGUF and SafeTensors.
 
-The goal was to extend the capabilities of WasiNN by building a custom module that would allow the framework to handle LLM models using operations of [mlx.cpp](http://github.com/ml-explore/mlx), thus boosting the speed of ops computed on Mac Devices. This involved not only understanding the intricacies of WasmEdge and WasiNN but also navigating the complex landscape of [mlx.cpp](http://github.com/ml-explore/mlx) and edge computing.
+The goal was to extend the capabilities of WasiNN by building a custom module that would allow the framework to handle LLM models using operations of [mlx.cpp](https://github.com/ml-explore/mlx), thus boosting the speed of ops computed on Mac Devices. This involved not only understanding the intricacies of WasmEdge and WasiNN but also navigating the complex landscape of [mlx.cpp](https://github.com/ml-explore/mlx) and edge computing.
 
 ## The Process
 
@@ -35,7 +35,7 @@ After that the task was to complete the mlx_llm.cpp  library, use it as a separa
 
 ![Architecture diagram showing an application calling WasmEdge’s WASI-NN interface, the mlx_llm.cpp integration layer, MLX C++ operations, and Metal on Apple Silicon. Model weights are loaded through the MLX integration.](./images/runtime-architecture.svg)
 
-## Benchmarking:
+## Benchmarking
 
 For a small test neural network, the MLX C++ API completed inference faster than the Python API in my benchmark. The figure shows the measured times and the reported speed-up. This is a single small-network result, not an end-to-end LLM or token-generation benchmark.
 
@@ -43,12 +43,12 @@ For a small test neural network, the MLX C++ API completed inference faster than
 
 The speed-up is encouraging, but the test is too small to draw conclusions about LLM serving. I had not completed a model implementation such as Phi-3, so a fair comparison of token generation between mlx_llm.cpp and llama.cpp remained future work.
 
-## My contributions:
+## My contributions
 
 1. https://github.com/WasmEdge/WasmEdge/pull/3330
 2. https://github.com/guptaaryan16/mlx_llm.cpp
 
-## The Result:
+## The Result
 
 After several iterations of development, testing, and refinement, I successfully created a custom module that met the project requirements. The module not only extended MLX's capabilities but also demonstrated the framework's flexibility and extensibility.
 Throughout the process, I had the opportunity to collaborate with experienced developers and researchers from the MLX team. Their guidance and feedback were invaluable in shaping the final product and helping me grow as a developer.
