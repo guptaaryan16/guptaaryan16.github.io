@@ -1,9 +1,9 @@
 ---
-title: "My First internship at Quansight Labs"
+title: "My First Internship at Quansight Labs"
 date: 2023-09-20T15:15:45+05:30
 draft: false
-summary: "My experience at Quansight Labs working for PyTorch Ignite"
-description: "A summary of my contributions to PyTorch Ignite project."
+summary: "My experience at Quansight Labs working on PyTorch-Ignite's Code-Generator and Nebari."
+description: "A summary of my contributions to PyTorch-Ignite's Code-Generator project during my internship at Quansight Labs."
 toc: true
 readTime: true
 autonumber: false
@@ -12,9 +12,6 @@ tags: []
 showTags: false
 hideBackToTop: false
 ---
-
-
-# Bridging Data Science Tools with PyTorch-Ignite's Code-Generator and Nebari
 
 ![The Code-Generator and Nebari](./images/hero-feature-image.png)
 
