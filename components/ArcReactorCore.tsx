@@ -1,38 +1,130 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
-type CoreMode = "CORE" | "THERMAL" | "COMPUTE";
+export type CoreMark = "mk3" | "mk6" | "mk8";
+export type AccentBlue = "ice" | "cobalt" | "sapphire" | "cerulean" | "glacier";
 
-const MODE_META: Record<CoreMode, { label: string; stat: string; detail: string }> = {
-  CORE: {
-    label: "CORE",
-    stat: "NOMINAL · 98.4%",
-    detail: "SILICON DIE · AG-MK8",
-  },
-  THERMAL: {
-    label: "THERMAL",
-    stat: "METAL · 41°C",
-    detail: "UNIFIED MEM · LOW LATENCY",
-  },
-  COMPUTE: {
-    label: "COMPUTE",
-    stat: "FP16 · CUDA / MLX",
-    detail: "EDGE INFERENCE PIPELINE",
-  },
+type CoilSkill = {
+  id: string;
+  label: string;
+  detail: string;
+  action: { type: "filter"; value: "ALL" | "INFERENCE" | "LANGUAGES" | "TOOLING" } | { type: "route"; value: string };
 };
 
+const COIL_SKILLS: CoilSkill[] = [
+  { id: "mlx", label: "MLX", detail: "Apple Silicon bindings & C++ bridge", action: { type: "filter", value: "INFERENCE" } },
+  { id: "cuda", label: "CUDA", detail: "GPU kernel experiments & memory tiling", action: { type: "filter", value: "INFERENCE" } },
+  { id: "triton", label: "TRITON", detail: "Fused attention & kernel ergonomics", action: { type: "filter", value: "INFERENCE" } },
+  { id: "wasm", label: "WASM", detail: "WasmEdge WASI-NN inference plugin", action: { type: "route", value: "/posts/my_LFX_Journey/" } },
+  { id: "go", label: "GO", detail: "mlx_go v0.1.0 Apple MLX bindings", action: { type: "filter", value: "INFERENCE" } },
+  { id: "lang", label: "MANTRA", detail: "Interpreted language from scratch", action: { type: "filter", value: "LANGUAGES" } },
+  { id: "c", label: "C / C++", detail: "micrograd-c & mlx_llm.cpp runtime", action: { type: "filter", value: "TOOLING" } },
+  { id: "python", label: "PYTORCH", detail: "Code-Generator & Diffusers OSS", action: { type: "route", value: "/posts/quansight_intern/" } },
+  { id: "oss", label: "OSS", detail: "Scientific Python & ML communities", action: { type: "route", value: "/posts/My_Open_Source_Journey/" } },
+  { id: "hw", label: "CIRCUITS", detail: "IIT Roorkee EE roots to systems ML", action: { type: "route", value: "/about/" } },
+];
+
+const CORE_LABELS: Record<CoreMark, string> = {
+  mk3: "MK-III · RING CORE",
+  mk6: "MK-VI · TRI CORE",
+  mk8: "MK-VIII · SILICON HEX",
+};
+
+const ACCENTS: Array<{ id: AccentBlue; name: string; swatch: string }> = [
+  { id: "ice", name: "Arc Ice", swatch: "#67d8ef" },
+  { id: "cobalt", name: "Cobalt", swatch: "#3b9eff" },
+  { id: "sapphire", name: "Sapphire", swatch: "#5c92e6" },
+  { id: "cerulean", name: "Cerulean", swatch: "#1fb6c9" },
+  { id: "glacier", name: "Glacier", swatch: "#9ac5ea" },
+];
+
 export function ArcReactorCore() {
-  const [mode, setMode] = useState<CoreMode>("CORE");
+  const router = useRouter();
+  const [core, setCore] = useState<CoreMark>("mk6");
+  const [accent, setAccent] = useState<AccentBlue>("ice");
+  const [activeCoil, setActiveCoil] = useState<CoilSkill | null>(null);
+  const [surging, setSurging] = useState(false);
+  const [pulseKey, setPulseKey] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0, px: 50, py: 50 });
+
+  useEffect(() => {
+    const savedAccent = document.documentElement.dataset.accent as AccentBlue | undefined;
+    if (savedAccent && ACCENTS.some((a) => a.id === savedAccent)) {
+      setAccent(savedAccent);
+    }
+    try {
+      const savedCore = window.localStorage.getItem("ag-core") as CoreMark | null;
+      if (savedCore === "mk3" || savedCore === "mk6" || savedCore === "mk8") {
+        setCore(savedCore);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const triggerSurge = useCallback(() => {
+    setPulseKey((k) => k + 1);
+    setSurging(true);
+    window.setTimeout(() => setSurging(false), 780);
+  }, []);
+
+  useEffect(() => {
+    const onSurge = () => triggerSurge();
+    const onAccentSync = (event: Event) => {
+      const detail = (event as CustomEvent<AccentBlue>).detail;
+      if (ACCENTS.some((a) => a.id === detail)) {
+        setAccent(detail);
+      }
+    };
+    window.addEventListener("ag-reactor-surge", onSurge);
+    window.addEventListener("ag-accent-change", onAccentSync);
+    return () => {
+      window.removeEventListener("ag-reactor-surge", onSurge);
+      window.removeEventListener("ag-accent-change", onAccentSync);
+    };
+  }, [triggerSurge]);
+
+  function selectCore(next: CoreMark) {
+    setCore(next);
+    triggerSurge();
+    try {
+      window.localStorage.setItem("ag-core", next);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function selectAccent(next: AccentBlue) {
+    setAccent(next);
+    document.documentElement.dataset.accent = next;
+    try {
+      window.localStorage.setItem("ag-accent", next);
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new CustomEvent("ag-accent-change", { detail: next }));
+  }
+
+  function handleCoilClick(skill: CoilSkill) {
+    triggerSurge();
+    if (skill.action.type === "route") {
+      router.push(skill.action.value);
+      return;
+    }
+    window.dispatchEvent(new CustomEvent("ag-filter-projects", { detail: skill.action.value }));
+    const section = document.getElementById("projects");
+    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function handleMove(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
     const nx = (event.clientX - rect.left) / rect.width;
     const ny = (event.clientY - rect.top) / rect.height;
     setTilt({
-      x: (ny - 0.5) * -10,
-      y: (nx - 0.5) * 10,
+      x: (ny - 0.5) * -11,
+      y: (nx - 0.5) * 11,
       px: Math.round(nx * 100),
       py: Math.round(ny * 100),
     });
@@ -40,14 +132,20 @@ export function ArcReactorCore() {
 
   function handleLeave() {
     setTilt({ x: 0, y: 0, px: 50, py: 50 });
+    setActiveCoil(null);
   }
 
-  const meta = MODE_META[mode];
+  const statusText = surging
+    ? "SURGE · 121%"
+    : activeCoil
+      ? `${activeCoil.label} · CLICK TO OPEN`
+      : "NOMINAL · 98.4%";
+
+  const captionText = activeCoil ? activeCoil.detail : CORE_LABELS[core];
 
   return (
     <div
-      className="reactor-console"
-      data-mode={mode.toLowerCase()}
+      className={`reactor-console${surging ? " is-surging" : ""}`}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >
@@ -58,7 +156,7 @@ export function ArcReactorCore() {
 
       <div className="reactor-hud-top">
         <span className="reactor-dot" aria-hidden="true" />
-        <span>{meta.stat}</span>
+        <span className={surging ? "is-surge-text" : ""}>{statusText}</span>
         <span className="reactor-coords">
           {String(tilt.px).padStart(2, "0")}:{String(tilt.py).padStart(2, "0")}
         </span>
@@ -73,109 +171,150 @@ export function ArcReactorCore() {
         <div className="reactor-glow" aria-hidden="true" />
         <svg
           className="reactor-svg"
-          viewBox="0 0 280 280"
+          viewBox="0 0 300 300"
           fill="none"
           role="img"
-          aria-label="Interactive Aryan Gupta silicon die and arc-reactor schematic"
+          aria-label="Interactive Arc Reactor with clickable skill coils and switchable core architectures"
         >
           <defs>
-            <linearGradient id="ag-edge" x1="36" y1="36" x2="244" y2="244" gradientUnits="userSpaceOnUse">
-              <stop stopColor="var(--core-bright)" />
-              <stop offset="0.5" stopColor="var(--accent)" />
-              <stop offset="1" stopColor="var(--core-deep)" />
-            </linearGradient>
-            <radialGradient id="ag-die" cx="0.5" cy="0.5" r="0.5">
-              <stop stopColor="var(--core-fill-inner)" />
-              <stop offset="1" stopColor="var(--core-fill-outer)" />
+            <radialGradient id="ag-plasma" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stopColor="var(--core-white)" stopOpacity="0.95" />
+              <stop offset="34%" stopColor="var(--core-bright)" stopOpacity="0.86" />
+              <stop offset="70%" stopColor="var(--accent)" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="var(--core-deep)" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* Outer rotating calibration ring */}
+          {/* Outer precision vernier ring */}
           <g className="ring-slow">
-            <circle cx="140" cy="140" r="126" stroke="var(--accent)" strokeOpacity="0.24" strokeDasharray="3 9" />
-            <path d="M140 8v10M140 262v10M8 140h10M262 140h10" stroke="var(--accent)" strokeWidth="1.5" strokeOpacity="0.7" />
-            <path d="M47 47l7 7M226 226l7 7M233 47l-7 7M54 226l-7 7" stroke="var(--core-amber)" strokeWidth="1.2" strokeOpacity="0.65" />
+            <circle cx="150" cy="150" r="134" stroke="var(--accent)" strokeOpacity="0.25" strokeDasharray="2 10" strokeWidth="1.4" />
+            <circle cx="150" cy="150" r="126" stroke="var(--core-deep)" strokeOpacity="0.4" strokeWidth="1" />
+            <path d="M150 10v12M150 278v12M10 150h12M278 150h12" stroke="var(--core-bright)" strokeWidth="1.7" strokeOpacity="0.82" />
+            <path d="M51 51l7 7M242 242l7 7M249 51l-7 7M58 242l-7 7" stroke="var(--core-amber)" strokeWidth="1.2" strokeOpacity="0.6" />
           </g>
 
-          {/* Counter-rotating segmented arc ring */}
+          {/* Counter-rotating telemetry ring */}
           <g className="ring-reverse">
-            <circle cx="140" cy="140" r="108" stroke="url(#ag-edge)" strokeWidth="1.5" strokeDasharray="42 18 14 18" strokeOpacity="0.62" />
-            <circle cx="140" cy="140" r="98" stroke="var(--border-strong)" strokeWidth="1" strokeDasharray="2 6" />
+            <circle cx="150" cy="150" r="113" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="44 16 14 16" />
           </g>
 
-          {/* Precision chip package */}
-          <g stroke="url(#ag-edge)" strokeLinecap="round" strokeLinejoin="round">
-            <path
-              className="trace-pulse"
-              d="M106 62V44m34 18V33m34 29V44M106 218v18m34-18v29m34-29v18M62 106H44m18 34H33m29 34H44m174-68h18m-18 34h29m-29 34h18"
-              strokeWidth="1.6"
-            />
-            <path
-              d="M97 63 63 97v86l34 34h86l34-34V97l-34-34H97Z"
-              fill="var(--surface)"
-              fillOpacity="0.88"
-              strokeWidth="1.6"
-            />
-            <path
-              d="M106 78 78 106v68l28 28h68l28-28v-68l-28-28h-68Z"
-              strokeOpacity="0.34"
-            />
-
-            {/* Inner silicon die */}
-            <rect
-              x="98"
-              y="98"
-              width="84"
-              height="84"
-              rx="14"
-              fill="url(#ag-die)"
-              stroke="var(--core-bright)"
-              strokeOpacity="0.72"
-              strokeWidth="1.3"
-            />
-            <path
-              className="core-hex"
-              d="m140 110 28 16v28l-28 16-28-16v-28l28-16Z"
-              stroke="var(--core-bright)"
-              strokeWidth="1.25"
-              strokeOpacity="0.92"
-            />
-
-            {/* AG signal monogram */}
-            <path
-              d="m125 152 15-30 15 30m-22-12h14m-19 24h25m-6-12h8"
-              stroke="var(--core-bright)"
-              strokeWidth="2.1"
-            />
-            <path
-              d="M140 110V98m28 28 14-8m0 36 13 7m-55 28v13m-28-41-13 7m13-42-13-7"
-              strokeOpacity="0.65"
-            />
+          {/* 10 interactive skill coils */}
+          <g className="coil-ring">
+            {COIL_SKILLS.map((skill, idx) => {
+              const deg = idx * 36;
+              const isActive = activeCoil?.id === skill.id;
+              return (
+                <g
+                  key={skill.id}
+                  transform={`rotate(${deg} 150 150)`}
+                  className={`coil-node${isActive ? " is-active" : ""}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${skill.label}: ${skill.detail}`}
+                  onPointerEnter={() => setActiveCoil(skill)}
+                  onFocus={() => setActiveCoil(skill)}
+                  onBlur={() => setActiveCoil(null)}
+                  onClick={() => handleCoilClick(skill)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      handleCoilClick(skill);
+                    }
+                  }}
+                >
+                  <rect x="140" y="50" width="20" height="30" fill="transparent" />
+                  <rect x="143" y="56" width="14" height="21" rx="2.5" className="coil-seg" />
+                </g>
+              );
+            })}
           </g>
 
-          {/* Terminal contact nodes */}
-          <g fill="var(--core-bright)">
-            <circle cx="140" cy="33" r="2.4" />
-            <circle cx="247" cy="140" r="2.4" />
-            <circle cx="140" cy="247" r="2.4" />
-            <circle cx="33" cy="140" r="2.4" />
+          {/* Clickable center core to fire capacitor surge */}
+          <g
+            className="core-trigger"
+            role="button"
+            tabIndex={0}
+            aria-label="Click to pulse Arc Reactor"
+            onClick={triggerSurge}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                triggerSurge();
+              }
+            }}
+          >
+            <circle cx="150" cy="150" r="75" fill="var(--core-fill-outer)" stroke="var(--accent)" strokeOpacity="0.48" strokeWidth="1.5" />
+            <circle cx="150" cy="150" r="64" fill="url(#ag-plasma)" className="plasma-disc" />
+
+            {core === "mk3" && (
+              <g stroke="var(--core-bright)" strokeLinecap="round">
+                <circle cx="150" cy="150" r="46" strokeWidth="2.2" fill="var(--core-fill-inner)" fillOpacity="0.55" />
+                <circle cx="150" cy="150" r="30" strokeWidth="1.8" stroke="var(--accent)" />
+                <circle cx="150" cy="150" r="14" fill="var(--core-bright)" fillOpacity="0.9" stroke="var(--core-white)" strokeWidth="1" />
+                <path d="M150 104v16M150 180v16M104 150h16M180 150h16" strokeWidth="2" />
+              </g>
+            )}
+
+            {core === "mk6" && (
+              <g stroke="var(--core-bright)" strokeLinejoin="round" strokeLinecap="round">
+                <path d="M150 206 98 118h104Z" fill="var(--core-fill-inner)" fillOpacity="0.62" strokeWidth="2.3" />
+                <path d="M150 188 116 130h68Z" fill="var(--accent)" fillOpacity="0.34" stroke="var(--core-white)" strokeOpacity="0.88" strokeWidth="1.4" />
+                <path d="M150 172 132 140h36Z" fill="var(--core-white)" fillOpacity="0.94" stroke="var(--core-bright)" strokeWidth="1" />
+              </g>
+            )}
+
+            {core === "mk8" && (
+              <g stroke="var(--core-bright)" strokeLinejoin="round" strokeLinecap="round">
+                <path d="m150 104 40 23v46l-40 23-40-23v-46Z" fill="var(--core-fill-inner)" fillOpacity="0.68" strokeWidth="2" />
+                <rect x="119" y="119" width="62" height="62" rx="10" fill="var(--core-deep)" fillOpacity="0.3" stroke="var(--accent)" strokeWidth="1.2" />
+                <path d="m135 164 15-30 15 30m-22-12h14m-18 18h22" stroke="var(--core-white)" strokeWidth="2.2" />
+              </g>
+            )}
           </g>
+
+          {/* Capacitor surge shockwave */}
+          {pulseKey > 0 && (
+            <circle
+              key={pulseKey}
+              className="pulse-ring is-firing"
+              cx="150"
+              cy="150"
+              r="92"
+              stroke="var(--core-bright)"
+            />
+          )}
         </svg>
       </div>
 
+      <div className="reactor-hud-caption">{captionText}</div>
+
       <div className="reactor-hud-bottom">
-        <span className="reactor-caption">{meta.detail}</span>
-        <div className="reactor-modes" role="group" aria-label="Schematic readout mode">
-          {(["CORE", "THERMAL", "COMPUTE"] as CoreMode[]).map((item) => (
+        <div className="reactor-modes" role="group" aria-label="Arc reactor geometry">
+          {(["mk3", "mk6", "mk8"] as CoreMark[]).map((item) => (
             <button
               key={item}
               type="button"
               className="mode-btn"
-              aria-pressed={mode === item}
-              onClick={() => setMode(item)}
+              aria-pressed={core === item}
+              onClick={() => selectCore(item)}
             >
-              {MODE_META[item].label}
+              {item.toUpperCase()}
             </button>
+          ))}
+        </div>
+
+        <div className="accent-swatches" role="group" aria-label="Blue spectrum theme">
+          {ACCENTS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="accent-dot-btn"
+              aria-pressed={accent === item.id}
+              aria-label={`Switch blue accent to ${item.name}`}
+              title={item.name}
+              onClick={() => selectAccent(item.id)}
+              style={{ ["--dot-color" as string]: item.swatch }}
+            />
           ))}
         </div>
       </div>

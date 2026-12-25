@@ -20,11 +20,26 @@ export function StarkShell({
   const [theme, setTheme] = useState<Theme>("dark");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
 
   useEffect(() => {
     const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
     setTheme(current);
   }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollPct(Math.min(1, Math.max(0, window.scrollY / max)));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -71,10 +86,27 @@ export function StarkShell({
     <>
       <header className="topbar">
         <Link className="brand" href="/">
-          <img src="/chip-mark.svg" alt="" width={26} height={26} />
+          <span className="brand-ring-wrap">
+            <svg className="brand-scroll-ring" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" stroke="var(--border-strong)" strokeWidth="1.4" fill="none" />
+              <circle
+                cx="18"
+                cy="18"
+                r="16"
+                stroke="var(--accent)"
+                strokeWidth="1.6"
+                fill="none"
+                strokeLinecap="round"
+                strokeDasharray={100.53}
+                strokeDashoffset={100.53 * (1 - scrollPct)}
+                transform="rotate(-90 18 18)"
+              />
+            </svg>
+            <img src="/chip-mark.svg" alt="" width={24} height={24} />
+          </span>
           <span className="brand-text">
             <strong>{SITE.name.toUpperCase()}</strong>
-            <small>AG-MK8</small>
+            <small>AG-MK8 · {Math.round(scrollPct * 100)}%</small>
           </span>
         </Link>
 

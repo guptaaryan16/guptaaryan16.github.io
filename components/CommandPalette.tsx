@@ -89,6 +89,50 @@ export function CommandPalette({
         },
       },
       {
+        id: "nav-train",
+        group: "NAVIGATION",
+        title: "Neural Training Lab",
+        subtitle: "Live 2→8→1 MLP backpropagation in browser",
+        action: () => {
+          onClose();
+          router.push("/#training-lab");
+        },
+      },
+      {
+        id: "act-surge",
+        group: "ACTIONS",
+        title: "Pulse Arc Reactor (Overdrive 121%)",
+        subtitle: "Trigger capacitor surge shockwave across core",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new Event("ag-reactor-surge"));
+        },
+      },
+      {
+        id: "act-blue-cobalt",
+        group: "ACTIONS",
+        title: "Blue Spectrum: Cobalt",
+        subtitle: "Switch heading & core accent to electric cobalt (#3b9eff)",
+        action: () => {
+          document.documentElement.dataset.accent = "cobalt";
+          try { window.localStorage.setItem("ag-accent", "cobalt"); } catch {}
+          window.dispatchEvent(new CustomEvent("ag-accent-change", { detail: "cobalt" }));
+          onClose();
+        },
+      },
+      {
+        id: "act-blue-ice",
+        group: "ACTIONS",
+        title: "Blue Spectrum: Arc Ice",
+        subtitle: "Switch heading & core accent to classic Stark ice (#67d8ef)",
+        action: () => {
+          document.documentElement.dataset.accent = "ice";
+          try { window.localStorage.setItem("ag-accent", "ice"); } catch {}
+          window.dispatchEvent(new CustomEvent("ag-accent-change", { detail: "ice" }));
+          onClose();
+        },
+      },
+      {
         id: "act-theme",
         group: "ACTIONS",
         title: "Toggle Mark VIII / Blueprint Theme",

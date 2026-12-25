@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArcReactorCore } from "../components/ArcReactorCore";
-import { AboutNote, PapersSection, ProjectsSection, WritingSection } from "../components/HomeSections";
+import { AboutNote, PapersSection, ProjectsSection, TrainingSection, WritingSection } from "../components/HomeSections";
 import { getPosts } from "../lib/posts";
 import { SITE } from "../lib/site";
 
@@ -16,7 +16,9 @@ export default function Home() {
             ELECTRICAL ENGINEERING · ML SYSTEMS LAB
           </p>
           <h1>
-            Hi, I’m Aryan. I build software close to the metal where ML actually runs.
+            Hi, I’m Aryan. I build software{" "}
+            <span className="hero-accent">close to the metal</span> where ML
+            actually runs.
           </h1>
           <p className="intro-text">
             Electrical Engineering major from IIT Roorkee currently working in Software at Meesho.
@@ -61,6 +63,7 @@ export default function Home() {
       </div>
 
       <ProjectsSection />
+      <TrainingSection />
       <PapersSection />
       <WritingSection posts={recentPosts} />
       <AboutNote />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { projects, type ProjectCategory } from "../data/projects";
 import { ProjectMark } from "./ProjectMark";
@@ -11,6 +11,17 @@ const FILTERS: Filter[] = ["ALL", "INFERENCE", "LANGUAGES", "TOOLING"];
 
 export function ProjectsLab() {
   const [filter, setFilter] = useState<Filter>("ALL");
+
+  useEffect(() => {
+    const onFilter = (event: Event) => {
+      const next = (event as CustomEvent<Filter>).detail;
+      if (FILTERS.includes(next)) {
+        setFilter(next);
+      }
+    };
+    window.addEventListener("ag-filter-projects", onFilter);
+    return () => window.removeEventListener("ag-filter-projects", onFilter);
+  }, []);
 
   const visible = useMemo(() => {
     if (filter === "ALL") return projects;

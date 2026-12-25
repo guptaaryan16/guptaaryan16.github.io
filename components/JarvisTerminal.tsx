@@ -24,6 +24,9 @@ const COMMAND_NAMES = [
   "stack",
   "contact",
   "theme",
+  "accent",
+  "overdrive",
+  "train",
   "stark",
   "clear",
   "exit",
@@ -111,6 +114,9 @@ export function JarvisTerminal({
         { kind: "out", text: "  bench mlx           show recorded MLX C++ vs Python test result" },
         { kind: "out", text: "  stack               languages, frameworks & hardware focus" },
         { kind: "out", text: "  contact             GitHub, LinkedIn, X, email & resume" },
+        { kind: "out", text: "  train               jump to live MLP training lab" },
+        { kind: "out", text: "  overdrive           pulse Arc Reactor at 121%" },
+        { kind: "out", text: "  accent <blue>       ice | cobalt | sapphire | cerulean | glacier" },
         { kind: "out", text: "  theme               toggle Mark VIII (dark) / Blueprint (light)" },
         { kind: "out", text: "  stark               system diagnostics" },
         { kind: "out", text: "  clear / exit        clear output or close terminal" },
@@ -258,6 +264,35 @@ export function JarvisTerminal({
     if (cmd === "theme") {
       onToggleTheme();
       append([{ kind: "out", text: "Display theme toggled." }]);
+      return;
+    }
+    if (cmd === "overdrive") {
+      window.dispatchEvent(new Event("ag-reactor-surge"));
+      append([
+        { kind: "accent", text: "⚡ CAPACITOR SURGE TRIGGERED — 121% OUTPUT" },
+        { kind: "dim", text: "Returning core to nominal regulation." },
+      ]);
+      return;
+    }
+    if (cmd === "accent") {
+      const valid = ["ice", "cobalt", "sapphire", "cerulean", "glacier"];
+      if (!valid.includes(arg)) {
+        append([{ kind: "err", text: `Usage: accent <${valid.join("|")}>` }]);
+        return;
+      }
+      document.documentElement.dataset.accent = arg;
+      try {
+        window.localStorage.setItem("ag-accent", arg);
+      } catch {
+        // ignore storage errors
+      }
+      window.dispatchEvent(new CustomEvent("ag-accent-change", { detail: arg }));
+      append([{ kind: "accent", text: `Blue spectrum switched to '${arg}'.` }]);
+      return;
+    }
+    if (cmd === "train") {
+      router.push("/#training-lab");
+      onClose();
       return;
     }
     if (cmd === "stark") {

@@ -2,16 +2,21 @@ import Link from "next/link";
 import { papers } from "../data/papers";
 import type { Post } from "../lib/posts";
 import { ProjectsLab } from "./ProjectsLab";
+import { TrainingLab } from "./TrainingLab";
 
 export function ProjectsSection() {
   return <ProjectsLab />;
+}
+
+export function TrainingSection() {
+  return <TrainingLab />;
 }
 
 export function PapersSection() {
   return (
     <section className="section papers" id="research">
       <div className="section-title">
-        <span>02</span>
+        <span>03</span>
         <h2>Research</h2>
         <i />
       </div>
@@ -40,7 +45,7 @@ export function WritingSection({ posts }: { posts: Post[] }) {
   return (
     <section className="section writing" id="writing">
       <div className="section-title">
-        <span>03</span>
+        <span>04</span>
         <h2>Field Notes</h2>
         <i />
       </div>
